@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Climbing Copilot</string>
+    <string name="app_name">BouldrXP</string>
     <color name="icon_bg">#342151</color>
     <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">#0D0D14</item>

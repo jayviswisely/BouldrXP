@@ -8,7 +8,9 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import app.climbing.copilot.R
 import app.climbing.copilot.data.*
 import app.climbing.copilot.domain.*
 import app.climbing.copilot.ui.*
@@ -31,7 +33,7 @@ import app.climbing.copilot.ui.theme.*
         if(onboarding) {
             AlpinePanel(178) {
                 Column(Modifier.align(Alignment.CenterStart).padding(20.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
-                    Glyph("summit",Lilac,32); Title("Climbing\nCopilot",42)
+                    Glyph("summit",Lilac,32); Title(stringResource(R.string.app_name),42)
                 }
             }
             Title("Make it yours",31); Copy("Track your climbs, earn XP, and see your progress.")
@@ -81,7 +83,7 @@ import app.climbing.copilot.ui.theme.*
         "clear" -> Confirm("Clear all data?","Your profile, gyms, climbs, sessions, and achievements will be erased from this device.","Erase everything",{dialog=""}) { dialog=""; vm.act({ clear() }) }
         "demo" -> AlertDialog(onDismissRequest={dialog=""},title={Title("Load demo sessions?",28)},text={Copy("Add nine labeled sessions across three gyms to explore progress and rewards. Existing entries are kept.")},
             confirmButton={TextButton(onClick={ dialog="";vm.act({loadDemo()}) { vm.notice("Nine demo sessions added.") } }){Text("Load demo")}},dismissButton={TextButton(onClick={dialog=""}){Text("Cancel")}})
-        "about" -> AlertDialog(onDismissRequest={dialog=""},title={Title("Climbing Copilot",28)},text={Copy("Version 1.0\nAn offline bouldering journal. Sessions and profile data stay on this device. Levels reflect accumulated XP. V grades are recorded as set by each gym.")},confirmButton={TextButton(onClick={dialog=""}){Text("Close")}})
+        "about" -> AlertDialog(onDismissRequest={dialog=""},title={Title(stringResource(R.string.app_name),28)},text={Copy("Version 1.0\nAn offline bouldering journal. Sessions and profile data stay on this device. Levels reflect accumulated XP. V grades are recorded as set by each gym.")},confirmButton={TextButton(onClick={dialog=""}){Text("Close")}})
     }
 }
 @Composable fun Gyms(j: Journal,vm: JournalViewModel,back: ()->Unit) {

@@ -1,6 +1,6 @@
-# Climbing Copilot
+# BouldrXP
 
-Climbing Copilot is an offline Android bouldering journal. Start a visit, record each problem at the wall, and finish to see sends, flashes, XP, and badges. Each installation starts with an empty journal. Profile → Load demo sessions adds nine labeled visits across three gyms.
+BouldrXP is an offline Android bouldering journal. Start a visit, record each problem at the wall, and finish to see sends, flashes, XP, and badges. Each installation starts with an empty journal. Profile → Load demo sessions adds nine labeled visits across three gyms.
 
 ## Install and run
 
