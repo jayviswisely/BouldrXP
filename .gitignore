@@ -1,0 +1,45 @@
+# Gradle, Kotlin, and Android build outputs
+.gradle/
+.kotlin/
+build/
+.ksp/
+.cxx/
+.externalNativeBuild/
+captures/
+*.apk
+*.aab
+*.ap_
+*.idsig
+*.hprof
+
+# Android Studio and local machine settings
+.idea/
+*.iml
+*.ipr
+*.iws
+local.properties
+gradle-local.properties
+.envrc
+.DS_Store
+Thumbs.db
+hs_err_pid*.log
+
+# Private environment, service, and signing files
+.env
+.env.*
+!.env.example
+!.env.template
+secrets.properties
+secrets.json
+keystore.properties
+signing.properties
+key.properties
+google-services.json
+service-account*.json
+serviceAccount*.json
+*.jks
+*.keystore
+*.key
+*.pem
+*.p12
+*.pfx
