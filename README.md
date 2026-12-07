@@ -1,5 +1,7 @@
 # BouldrXP
 
+<img src="docs/bouldrxp-logo.png" alt="BouldrXP logo with a purple climbing hold and upward arrow" width="144">
+
 BouldrXP is an offline Android journal for indoor bouldering. Start a gym session,
 log each problem and its attempts, and finish to review your sends, flashes,
 personal bests, and XP. Your journal is stored on your device.
