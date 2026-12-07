@@ -1,37 +1,63 @@
 # BouldrXP
 
-BouldrXP is an offline Android bouldering journal. Start a visit, record each problem at the wall, and finish to see sends, flashes, XP, and badges. Each installation starts with an empty journal. Profile → Load demo sessions adds nine labeled visits across three gyms.
+BouldrXP is an offline Android journal for indoor bouldering. Start a gym session,
+log each problem and its attempts, and finish to review your sends, flashes,
+personal bests, and XP. Your journal is stored on your device.
+
+## MVP 1.0 features
+
+| Feature | What you can do |
+| --- | --- |
+| Live session logging | Start or resume a timed session and log individual problems from VB through V17. Record attempts, sends, prior-attempt status, and notes. |
+| Session summary and history | Review duration, sends, flashes, send rate, and results by grade. Filter by gym or date, log a past visit, and correct or delete past entries. |
+| Progress | Track sends, attempts per send, grade distribution, highest grade, and session frequency. Filter by gym and by the last 7 days, last 30 days, or all time. |
+| XP, levels, and achievements | Earn XP for completed sessions, sends, confirmed flashes, and new personal bests. Unlock 20 achievements. History edits recalculate affected rewards. |
+| Profile and gyms | Set your name and preferred gym. Add, rename, archive, or restore gyms while retaining their session history. |
+| Demo data | Start with an empty journal or use **Profile → Load demo sessions** to add nine sample visits across three gyms. |
+
+## Screenshots
+
+Pixel 4a emulator captures with sample journal data.
+
+| Home dashboard | Active climb log | Session summary | Progress |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" alt="Home dashboard with level, XP, and weekly activity" width="200"> | <img src="docs/screenshots/active-climb-log.png" alt="Active session showing a V2 flash and a V3 project" width="200"> | <img src="docs/screenshots/session-summary.png" alt="Completed session summary showing XP and results" width="200"> | <img src="docs/screenshots/progress.png" alt="Progress charts and send rate with date and gym filters" width="200"> |
 
 ## Install and run
 
-Open the project directory in Android Studio. Use JDK 21 for Gradle and install Android SDK Platform 37.0 and Build Tools 36.0.0. The app runs on Android 8.0 (API 26) and later. The wrapper and dependency versions are pinned. The first build downloads dependencies, and the installed app works offline.
+1. Clone the project.
 
-From PowerShell in the project directory:
+   ```sh
+   git clone https://github.com/jayviswisely/BouldrXP.git
+   cd BouldrXP
+   ```
+
+2. Open the cloned folder in Android Studio. Select **JDK 25** as the Gradle JVM
+   to match the checked-in daemon toolchain. Android Studio's bundled runtime
+   works if it is Java 25.
+3. Use SDK Manager to install **Android SDK Platform 37.0**, **Build Tools 36.0.0**,
+   and **Android SDK Platform-Tools**. The first build may need internet access
+   to download Gradle or dependencies.
+4. Sync Gradle, select the **app** configuration and an emulator or device running
+   **Android 8.0 (API 26) or later**, then click **Run**.
+
+To build and run the JVM tests from PowerShell:
 
 ```powershell
 .\gradlew.bat assembleDebug testDebugUnitTest
-.\gradlew.bat connectedDebugAndroidTest
-adb install -r app\build\outputs\apk\debug\app-debug.apk
-adb shell am start -n app.climbing.copilot/.MainActivity
 ```
 
-The connected-test task needs a running emulator or connected device. The instrumentation runner uses a separate in-memory application repository. Persistence tests create and reopen disposable database files.
+On macOS or Linux, use `./gradlew assembleDebug testDebugUnitTest`. The debug APK
+is generated at `app/build/outputs/apk/debug/app-debug.apk`.
+
+With an emulator or device connected, run the Android instrumentation tests
+with `.\gradlew.bat connectedDebugAndroidTest` or `./gradlew connectedDebugAndroidTest`.
+The instrumentation runner uses a separate in-memory application repository.
+Persistence tests create and reopen disposable database files.
 
 ## Verification
 
 The full Gradle build produced a debug APK and an unsigned release APK. All 13 JVM unit tests and all seven Android instrumentation tests passed on a Pixel 4a emulator running Android 17 (API 37). Five device tests exercise Room transactions, concurrent starts, editing, demo data and database reopening. Two Compose tests exercise onboarding, active-session resumption after activity recreation, completion, historical entry, correction, filtering, and deletion. Lint completed with zero errors and nine warnings about dependency versions, backup configuration and launcher icon resources.
-
-## Screens
-
-| Destination | What you can do |
-| --- | --- |
-| Onboarding | Enter a name, starting grade and preferred gym, or skip. |
-| Home | See level progress, weekly activity, session totals and recent unlocks. Start or resume a session. |
-| Log | Choose a gym, record VB–V17 problems and manage attempts, outcomes and prior attempts. Each added problem is a separate record. |
-| Session summary | Review duration, grade breakdown, personal best, XP and unlocks. Open the completed session to make corrections. |
-| History | Browse by month, filter by gym or date range, create a past session, and edit or delete sessions and climbs. |
-| Progress | Explore sends, flash count, send rate, attempts per send, session frequency, grade distribution and best-grade trends. Filter by gym and date. |
-| Profile | Edit your name and preferences, view badges, manage gyms, add demo sessions, or erase local data with confirmation. |
 
 ## How scoring works
 
